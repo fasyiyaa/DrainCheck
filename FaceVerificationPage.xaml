@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.FaceVerificationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <Image
+            Source="drain_bg.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <BoxView Color="#66000000" />
+
+        <Frame
+            WidthRequest="520"
+            Padding="30"
+            Style="{StaticResource DrainGlassFrameLargeStyle}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="14">
+
+                <Label
+                    x:Name="StatusBannerLabel"
+                    Text="Berhasil!"
+                    IsVisible="False"
+                    BackgroundColor="#E9FFE9"
+                    TextColor="#1A7A2E"
+                    FontSize="13"
+                    FontFamily="OpenSauceBold"
+                    Padding="10,5"
+                    HorizontalTextAlignment="Center"
+                    HorizontalOptions="Center" />
+
+                <Label
+                    Text="Verifikasi&#10;Wajah"
+                    FontSize="42"
+                    Style="{StaticResource DrainPageTitleStyle}"
+                    HorizontalTextAlignment="Center"
+                    LineHeight="0.86" />
+
+                <!-- Kamera dibuat clean: hanya area preview di tengah -->
+                <Frame
+                    Padding="0"
+                    CornerRadius="18"
+                    HasShadow="False"
+                    BackgroundColor="Black"
+                    BorderColor="#D9D9D9"
+                    HeightRequest="300"
+                    WidthRequest="360"
+                    HorizontalOptions="Center">
+
+                    <Grid BackgroundColor="Black">
+
+                        <toolkit:CameraView
+                            x:Name="Camera"
+                            BackgroundColor="Black"
+                            CameraFlashMode="Off"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"
+                            MediaCaptured="OnMediaCaptured"
+                            MediaCaptureFailed="OnMediaCaptureFailed" />
+
+                    </Grid>
+
+                </Frame>
+
+                <Label
+                    x:Name="InfoLabel"
+                    Text="Kamera akan aktif di area ini."
+                    Style="{StaticResource DrainSmallStyle}"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="WordWrap" />
+
+                <Button
+                    x:Name="CaptureButton"
+                    Text="Verifikasi Wajah"
+                    Style="{StaticResource DrainWhiteButtonStyle}"
+                    Clicked="OnCaptureClicked" />
+
+                <Button
+                    x:Name="ContinueButton"
+                    Text="Masuk ke Dashboard"
+                    Style="{StaticResource DrainWhiteButtonStyle}"
+                    BackgroundColor="#DDE7EF"
+                    IsEnabled="False"
+                    Clicked="OnContinueClicked" />
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+        <ImageButton
+            Source="ic_back.png"
+            WidthRequest="42"
+            HeightRequest="42"
+            BackgroundColor="Transparent"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="22"
+            Clicked="OnBackClicked" />
+
+    </Grid>
+
+</ContentPage>

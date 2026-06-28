@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.LearnMorePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <Image
+            Source="drain_bg.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <BoxView Color="#66000000" />
+
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="90,38,90,50"
+                Spacing="22"
+                HorizontalOptions="Center">
+
+                <Label
+                    Text="DrainCheck"
+                    FontSize="40"
+                    Style="{StaticResource DrainPageTitleYellowStyle}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Sistem Monitoring Drainase Cerdas dan Peringatan Dini Risiko Banjir"
+                    FontSize="22"
+                    Style="{StaticResource DrainPageTitleStyle}"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="WordWrap" />
+
+                <Frame
+                    WidthRequest="760"
+                    Style="{StaticResource DrainGlassFrameStyle}">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="DIBUAT OLEH"
+                            FontSize="15"
+                            Style="{StaticResource DrainYellowTitleStyle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Fasya Aurelia Kusuma"
+                            FontSize="24"
+                            Style="{StaticResource DrainPageTitleStyle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="2042251075"
+                            Style="{StaticResource DrainSmallStyle}"
+                            FontFamily="OpenSauceBold"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember"
+                            Style="{StaticResource DrainSmallStyle}"
+                            FontFamily="OpenSauceBold"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <Frame
+                    WidthRequest="760"
+                    Style="{StaticResource DrainGlassFrameStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="LATAR BELAKANG"
+                            Style="{StaticResource DrainYellowTitleStyle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Sistem drainase memainkan peran krusial dalam mengurangi banjir perkotaan dan menjaga keamanan lingkungan. Namun, pemantauan drainase saat ini sebagian besar masih dilakukan secara manual, sehingga sulit untuk mendeteksi penyumbatan, penumpukan sampah, endapan sedimen, dan kenaikan permukaan air secara waktu nyata (real-time). Keterlambatan dalam mengidentifikasi masalah-masalah ini dapat menyebabkan luapan drainase, kerusakan infrastruktur, dan meningkatnya risiko banjir. Oleh karena itu, solusi pemantauan yang lebih cerdas dan proaktif sangat diperlukan untuk mendukung mitigasi banjir dan pengelolaan drainase yang efektif."
+                            Style="{StaticResource DrainBodyStyle}"
+                            HorizontalTextAlignment="Center"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <Frame
+                    WidthRequest="760"
+                    Style="{StaticResource DrainGlassFrameStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="RESEARCH GAP"
+                            Style="{StaticResource DrainYellowTitleStyle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Banyak sistem pemantauan drainase yang ada saat ini menggunakan sensor untuk mengukur parameter seperti ketinggian air dan laju aliran, yang menyediakan data secara real-time bagi operator. Namun, sebagian besar sistem ini berfokus terutama pada pemantauan dan visualisasi data tanpa menawarkan analisis risiko cerdas atau kemampuan prediktif. Selain itu, integrasi dukungan keputusan berbasis AI, mekanisme peringatan dini otomatis, dan bantuan pengguna interaktif masih sangat terbatas. Akibatnya, pihak berwenang sering kali bergantung pada interpretasi data secara manual, yang dapat memperlambat pengambilan keputusan dan upaya tanggap darurat."
+                            Style="{StaticResource DrainBodyStyle}"
+                            HorizontalTextAlignment="Center"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <Frame
+                    WidthRequest="760"
+                    Style="{StaticResource DrainGlassFrameStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="INOVASI"
+                            Style="{StaticResource DrainYellowTitleStyle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="DrainCheck dikembangkan sebagai platform pemantauan drainase cerdas dan peringatan dini yang mengintegrasikan pengindraan real-time, kecerdasan buatan (Artificial Intelligence), dan teknologi interaktif ke dalam satu sistem tunggal. Platform ini memantau kondisi drainase secara berkelanjutan, menganalisis potensi risiko menggunakan Fuzzy Logic dan Neural Networks, serta menghasilkan peringatan otomatis ketika terdeteksi kondisi yang tidak normal. Selain itu, asisten berbasis AI membantu pengguna mengakses informasi dan rekomendasi dengan lebih efisien. Dengan menggabungkan fitur pemantauan, prediksi, dan dukungan keputusan, DrainCheck memungkinkan respons yang lebih cepat, mitigasi banjir yang lebih baik, dan pengelolaan drainase yang lebih cerdas."
+                            Style="{StaticResource DrainBodyStyle}"
+                            HorizontalTextAlignment="Center"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ImageButton
+            Source="ic_back.png"
+            WidthRequest="42"
+            HeightRequest="42"
+            BackgroundColor="Transparent"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="22"
+            Clicked="OnBackClicked" />
+
+    </Grid>
+
+</ContentPage>

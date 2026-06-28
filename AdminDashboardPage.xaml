@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.AdminDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <!-- Background -->
+        <Image
+            Source="drain_bg.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <BoxView Color="#55000000" />
+
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="70,28,70,42"
+                Spacing="18">
+
+                <!-- HEADER -->
+                <Grid ColumnDefinitions="Auto,*">
+
+
+
+                    <Label
+                        Grid.Column="1"
+                        FontSize="25"
+                        HorizontalTextAlignment="Center"
+                        Margin="-42,0,0,0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="DrainCheck: " FontFamily="OpenSauceBold" TextColor="White" />
+                                <Span Text="Administrator Dashboard" FontFamily="OpenSauceBold" TextColor="#FFD839" />
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                </Grid>
+
+                <!-- SYSTEM OVERVIEW -->
+                <Frame
+                    Style="{StaticResource DrainGlassFrameLargeStyle}"
+                    Padding="24">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                Grid.Column="0"
+                                Text="System Overview"
+                                FontSize="25"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                VerticalTextAlignment="Center" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Refresh"
+                                WidthRequest="96"
+                                HeightRequest="32"
+                                FontSize="12"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                BackgroundColor="#FFD839"
+                                CornerRadius="12"
+                                Clicked="OnRefreshClicked" />
+
+                        </Grid>
+
+                        <Grid
+                            ColumnDefinitions="*,*,*,*"
+                            RowDefinitions="Auto,Auto"
+                            ColumnSpacing="12"
+                            RowSpacing="12">
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Total Drainage Point"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="TotalDrainagePointLabel"
+                                        Text="1"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Total Sensors"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="TotalSensorLabel"
+                                        Text="4"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Active Sensor"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="ActiveSensorLabel"
+                                        Text="4"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="3"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Active Alerts"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="ActiveAlertsLabel"
+                                        Text="0"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Total Alerts Today"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="TotalAlertsTodayLabel"
+                                        Text="0"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="Total User"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="TotalUserLabel"
+                                        Text="0"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                Style="{StaticResource AdminCardStyle}">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        Text="User Active"
+                                        Style="{StaticResource AdminCardTitleStyle}" />
+
+                                    <Label
+                                        x:Name="UserActiveLabel"
+                                        Text="1"
+                                        Style="{StaticResource AdminCardValueStyle}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- ADMIN MENU -->
+                <Grid
+                    ColumnDefinitions="0.85*,1.15*"
+                    ColumnSpacing="18">
+
+                    <!-- LEFT MENU -->
+                    <Frame
+                        Grid.Column="0"
+                        Style="{StaticResource DrainGlassFrameLargeStyle}"
+                        Padding="20">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label
+                                Text="Admin Menu"
+                                FontSize="23"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D" />
+
+                            <Button
+                                x:Name="ManageSensorsButton"
+                                Text="Manage Sensors"
+                                FontSize="18"
+                                FontFamily="OpenSauceBold"
+                                TextColor="White"
+                                BackgroundColor="#123F6D"
+                                CornerRadius="12"
+                                HeightRequest="46"
+                                Clicked="OnManageSensorsClicked" />
+
+                            <Button
+                                x:Name="ManageUsersButton"
+                                Text="Manage Users"
+                                FontSize="18"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                BackgroundColor="White"
+                                CornerRadius="12"
+                                HeightRequest="46"
+                                Clicked="OnManageUsersClicked" />
+
+                            <Button
+                                x:Name="AlertSettingsButton"
+                                Text="Alert Settings"
+                                FontSize="18"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                BackgroundColor="White"
+                                CornerRadius="12"
+                                HeightRequest="46"
+                                Clicked="OnAlertSettingsClicked" />
+
+                            <BoxView
+                                HeightRequest="1"
+                                Color="#88FFFFFF"
+                                Margin="0,8,0,4" />
+
+                            <Button
+                                Text="Export Sensor Log to Excel"
+                                FontSize="13"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                BackgroundColor="#FFD839"
+                                CornerRadius="12"
+                                HeightRequest="42"
+                                Clicked="OnExportExcelClicked" />
+
+                            <Button
+                                Text="Save System Report Image"
+                                FontSize="13"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D"
+                                BackgroundColor="#FFD839"
+                                CornerRadius="12"
+                                HeightRequest="42"
+                                Clicked="OnSaveImageClicked" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                    <!-- RIGHT DETAIL -->
+                    <Frame
+                        Grid.Column="1"
+                        Style="{StaticResource DrainGlassFrameLargeStyle}"
+                        Padding="22">
+
+                        <VerticalStackLayout Spacing="14">
+
+                            <Label
+                                Text="Management Summary"
+                                FontSize="23"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D" />
+
+                            <Frame
+                                Style="{StaticResource DrainNavyCardStyle}"
+                                Padding="16">
+
+                                <Label
+                                    x:Name="AdminInfoLabel"
+                                    Text="Pilih menu Manage Sensors, Manage Users, atau Alert Settings untuk melihat ringkasan admin."
+                                    FontSize="15"
+                                    FontFamily="OpenSauceSemiBold"
+                                    TextColor="White"
+                                    HorizontalTextAlignment="Center"
+                                    LineBreakMode="WordWrap"
+                                    LineHeight="1.1" />
+
+                            </Frame>
+
+                            <Grid
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="12">
+
+                                <Frame
+                                    Grid.Column="0"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="14">
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <Label
+                                            Text="Export Data"
+                                            FontSize="15"
+                                            FontFamily="OpenSauceBold"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            Text="Admin dapat menyimpan riwayat sensor ke file Excel untuk kebutuhan laporan dan dokumentasi."
+                                            FontSize="13"
+                                            FontFamily="OpenSauceRegular"
+                                            TextColor="White"
+                                            LineBreakMode="WordWrap" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                                <Frame
+                                    Grid.Column="1"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="14">
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <Label
+                                            Text="System Report"
+                                            FontSize="15"
+                                            FontFamily="OpenSauceBold"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            Text="Admin dapat menyimpan ringkasan kondisi sistem dalam bentuk gambar laporan."
+                                            FontSize="13"
+                                            FontFamily="OpenSauceRegular"
+                                            TextColor="White"
+                                            LineBreakMode="WordWrap" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+        <ImageButton
+    Source="ic_back.png"
+    WidthRequest="42"
+    HeightRequest="42"
+    BackgroundColor="Transparent"
+    HorizontalOptions="Start"
+    VerticalOptions="Start"
+    Margin="22"
+    ZIndex="99"
+    Clicked="OnBackClicked" />
+    </Grid>
+
+</ContentPage>

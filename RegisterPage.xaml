@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <Image
+            Source="drain_bg.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <BoxView Color="#66000000" />
+
+        <Frame
+            WidthRequest="520"
+            Padding="34"
+            Style="{StaticResource DrainGlassFrameLargeStyle}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="13">
+
+                <Label
+                    Text="Buat Akun"
+                    FontSize="42"
+                    Style="{StaticResource DrainPageTitleStyle}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="USERNAME:"
+                    FontSize="10"
+                    FontFamily="OpenSauceBold"
+                    TextColor="White" />
+
+                <Entry
+                    x:Name="UsernameEntry"
+                    Style="{StaticResource DrainEntryStyle}" />
+
+                <Label
+                    Text="PASSWORD:"
+                    FontSize="10"
+                    FontFamily="OpenSauceBold"
+                    TextColor="White" />
+
+                <Entry
+                    x:Name="PasswordEntry"
+                    Style="{StaticResource DrainEntryStyle}"
+                    IsPassword="True" />
+
+                <Label
+                    Text="PILIH ROLE:"
+                    FontSize="10"
+                    FontFamily="OpenSauceBold"
+                    TextColor="White"
+                    Margin="0,4,0,0" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <Button
+                        x:Name="OfficerRoleButton"
+                        Grid.Column="0"
+                        Text="Petugas Drainase"
+                        Style="{StaticResource DrainWhiteButtonStyle}"
+                        Clicked="OnOfficerRoleClicked" />
+
+                    <Button
+                        x:Name="AdminRoleButton"
+                        Grid.Column="1"
+                        Text="Administrator"
+                        Style="{StaticResource DrainWhiteButtonStyle}"
+                        Clicked="OnAdminRoleClicked" />
+
+                </Grid>
+
+                <Button
+                    Text="Verifikasi Wajah"
+                    Style="{StaticResource DrainWhiteButtonStyle}"
+                    Margin="0,8,0,0"
+                    Clicked="OnFaceVerificationClicked" />
+
+                <Label
+                    Text="Setelah data wajah tersimpan, kamu bisa kembali login."
+                    Style="{StaticResource DrainSmallStyle}"
+                    FontAttributes="Italic"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,4,0,0" />
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+        <ImageButton
+            Source="ic_back.png"
+            WidthRequest="42"
+            HeightRequest="42"
+            BackgroundColor="Transparent"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="22"
+            Clicked="OnBackClicked" />
+
+    </Grid>
+
+</ContentPage>

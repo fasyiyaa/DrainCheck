@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.LandingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <Image
+    Source="drain_bg.png"
+    Aspect="AspectFill"
+    HorizontalOptions="Fill"
+    VerticalOptions="Fill" />
+
+        <!-- Overlay gelap -->
+        <BoxView Color="#66000000" />
+
+        <!-- Glass Card -->
+        <Frame
+            WidthRequest="520"
+            Padding="34"
+            Style="{StaticResource DrainGlassFrameLargeStyle}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="18">
+
+                <Label
+                    Text="SELAMAT DATANG DI"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    Style="{StaticResource DrainBodyStyle}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="DrainCheck"
+                    FontSize="48"
+                    Style="{StaticResource DrainPageTitleYellowStyle}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Sistem Monitoring Drainase Cerdas&#10;dan Peringatan Dini Risiko Banjir"
+                    FontSize="22"
+                    FontFamily="OpenSauceItalic"
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="WordWrap" />
+
+                <Label
+                    Text="Pantau kondisi drainase secara real-time, deteksi potensi sumbatan dan risiko luapan, serta dapatkan rekomendasi tindakan berbasis data sensor dan kecerdasan buatan."
+                    FontSize="12"
+                    Style="{StaticResource DrainBodyStyle}"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="WordWrap" />
+
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="18"
+                    Margin="0,12,0,0">
+
+                    <Button
+                        Grid.Column="0"
+                        Text="PELAJARI"
+                        Style="{StaticResource DrainYellowButtonStyle}"
+                        Clicked="OnLearnMoreClicked" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="LOGIN"
+                        Style="{StaticResource DrainYellowButtonStyle}"
+                        Clicked="OnSignUpClicked" />
+
+                </Grid>
+
+                <Label
+                    Text="Dibuat oleh: @fasyaaurl"
+                    Style="{StaticResource DrainSmallStyle}"
+                    HorizontalTextAlignment="Center">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCreatorTapped" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

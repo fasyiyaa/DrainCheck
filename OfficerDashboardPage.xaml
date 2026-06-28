@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DrainCheck.Pages.OfficerDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.PresentationMode="NotAnimated"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#0B2942">
+
+    <Grid>
+
+        <Image
+            Source="drain_bg.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <BoxView Color="#55000000" />
+
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="70,28,70,40"
+                Spacing="18">
+
+                <Grid ColumnDefinitions="Auto,*">
+
+
+
+                    <Label
+                        Grid.Column="1"
+                        FontSize="25"
+                        HorizontalTextAlignment="Center"
+                        Margin="-42,0,0,0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="DrainCheck: " FontFamily="OpenSauceBold" TextColor="White" />
+                                <Span Text="Officer Dashboard" FontFamily="OpenSauceBold" TextColor="#FFD839" />
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                </Grid>
+
+                <Grid
+                    ColumnDefinitions="1.05*,0.95*"
+                    ColumnSpacing="22">
+
+                    <Frame
+                        Grid.Column="0"
+                        Style="{StaticResource DrainGlassFrameLargeStyle}"
+                        Padding="22">
+
+                        <VerticalStackLayout Spacing="14">
+
+                            <Label
+                                Text="Data Sensor Real-Time"
+                                FontSize="24"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D" />
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Button
+                                    x:Name="StartButton"
+                                    Text="Start"
+                                    WidthRequest="58"
+                                    HeightRequest="30"
+                                    CornerRadius="12"
+                                    FontFamily="OpenSauceBold"
+                                    FontSize="11"
+                                    TextColor="#123F6D"
+                                    BackgroundColor="#FFD839"
+                                    Clicked="OnStartClicked" />
+
+                                <Button
+                                    x:Name="StopButton"
+                                    Text="Stop"
+                                    WidthRequest="58"
+                                    HeightRequest="30"
+                                    CornerRadius="12"
+                                    FontFamily="OpenSauceBold"
+                                    FontSize="11"
+                                    TextColor="#123F6D"
+                                    BackgroundColor="#FFD839"
+                                    Clicked="OnStopClicked" />
+
+                                <Button
+                                    x:Name="RefreshButton"
+                                    Text="Refresh"
+                                    WidthRequest="78"
+                                    HeightRequest="30"
+                                    CornerRadius="12"
+                                    FontFamily="OpenSauceBold"
+                                    FontSize="11"
+                                    TextColor="#123F6D"
+                                    BackgroundColor="#FFD839"
+                                    Clicked="OnRefreshClicked" />
+
+                            </HorizontalStackLayout>
+
+                            <Frame Style="{StaticResource DrainNavyCardStyle}" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+
+                                    <Label
+                                        Text="Ketinggian Air"
+                                        FontSize="12"
+                                        FontFamily="OpenSauceItalic"
+                                        TextColor="#FFD839" />
+
+                                    <Label
+                                        x:Name="WaterLevelLabel"
+                                        Text="0 cm"
+                                        FontSize="24"
+                                        FontFamily="OpenSauceBold"
+                                        TextColor="White" />
+
+                                    <BoxView
+                                        HeightRequest="2"
+                                        Color="White"
+                                        Margin="0,4,0,0" />
+
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Frame Style="{StaticResource DrainNavyCardStyle}" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+
+                                    <Label
+                                        Text="Kecepatan Aliran"
+                                        FontSize="12"
+                                        FontFamily="OpenSauceItalic"
+                                        TextColor="#FFD839" />
+
+                                    <Label
+                                        x:Name="FlowSpeedLabel"
+                                        Text="0.00 m/s"
+                                        FontSize="24"
+                                        FontFamily="OpenSauceBold"
+                                        TextColor="White" />
+
+                                    <BoxView
+                                        HeightRequest="2"
+                                        Color="White"
+                                        Margin="0,4,0,0" />
+
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                                <Frame
+                                    Grid.Column="0"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="12">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label
+                                            Text="Intensitas Hujan"
+                                            FontSize="12"
+                                            FontFamily="OpenSauceItalic"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            x:Name="RainIntensityLabel"
+                                            Text="Ringan"
+                                            FontSize="22"
+                                            FontFamily="OpenSauceBold"
+                                            TextColor="White"
+                                            LineBreakMode="TailTruncation" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                                <Frame
+                                    Grid.Column="1"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="12">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label
+                                            Text="Status Luapan"
+                                            FontSize="12"
+                                            FontFamily="OpenSauceItalic"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            x:Name="OverflowStatusLabel"
+                                            Text="Normal"
+                                            FontSize="22"
+                                            FontFamily="OpenSauceBold"
+                                            TextColor="White"
+                                            LineBreakMode="TailTruncation" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                    <Frame
+                        Grid.Column="1"
+                        Style="{StaticResource DrainGlassFrameLargeStyle}"
+                        Padding="22">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label
+                                Text="Hasil Analisis"
+                                FontSize="24"
+                                FontFamily="OpenSauceBold"
+                                TextColor="#123F6D" />
+
+                            <Frame
+                                x:Name="ScoreCardFrame"
+                                CornerRadius="10"
+                                HasShadow="False"
+                                BackgroundColor="#FF7A1A"
+                                BorderColor="#FF7A1A"
+                                Padding="12">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout Grid.Column="0" Spacing="0">
+
+                                        <Label
+                                            Text="Skor"
+                                            FontSize="12"
+                                            FontFamily="OpenSauceItalic"
+                                            TextColor="White" />
+
+                                        <Label
+                                            x:Name="AlarmLevelLabel"
+                                            Text="RISIKO TINGGI"
+                                            FontSize="22"
+                                            FontFamily="OpenSauceBold"
+                                            TextColor="White"
+                                            LineBreakMode="TailTruncation" />
+
+                                    </VerticalStackLayout>
+
+                                    <Label
+                                        x:Name="ScoreLabel"
+                                        Grid.Column="1"
+                                        Text="0/10"
+                                        FontSize="30"
+                                        FontFamily="OpenSauceBold"
+                                        TextColor="White"
+                                        VerticalTextAlignment="Center" />
+
+                                </Grid>
+
+                            </Frame>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                                <Frame
+                                    Grid.Column="0"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="10">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label
+                                            Text="Problem Indication"
+                                            FontSize="16"
+                                            FontFamily="OpenSauceItalic"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            x:Name="ProblemIndicationLabel"
+                                            Text="Belum ada indikasi masalah."
+                                            FontSize="14"
+                                            FontFamily="OpenSauceSemiBold"
+                                            TextColor="White"
+                                            LineBreakMode="WordWrap" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                                <Frame
+                                    Grid.Column="1"
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="10">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label
+                                            Text="Recommended Action"
+                                            FontSize="16"
+                                            FontFamily="OpenSauceItalic"
+                                            TextColor="#FFD839" />
+
+                                        <Label
+                                            x:Name="RecommendedActionLabel"
+                                            Text="Belum ada tindakan khusus."
+                                            FontSize="14"
+                                            FontFamily="OpenSauceSemiBold"
+                                            TextColor="White"
+                                            LineBreakMode="WordWrap" />
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </Grid>
+
+                <Grid
+                    ColumnDefinitions="1.05*,0.95*"
+                    ColumnSpacing="22">
+
+                    <Frame
+                        Grid.Column="0"
+                        Style="{StaticResource DrainGlassFrameLargeStyle}"
+                        Padding="18">
+
+                        <VerticalStackLayout Spacing="16">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Fuzzy Logic Decision"
+                                    FontSize="22"
+                                    FontFamily="OpenSauceBold"
+                                    TextColor="#123F6D" />
+
+                                <Frame
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="13">
+
+                                    <Label
+                                        x:Name="FuzzyDashboardLabel"
+                                        Text="Status: Menunggu data sensor."
+                                        FontSize="15"
+                                        FontFamily="OpenSauceSemiBold"
+                                        TextColor="White"
+                                        LineBreakMode="WordWrap"
+                                        LineHeight="1.05" />
+
+                                </Frame>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Artificial Neural Network Prediction"
+                                    FontSize="22"
+                                    FontFamily="OpenSauceBold"
+                                    TextColor="#123F6D"
+                                    LineBreakMode="WordWrap" />
+
+                                <Frame
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="13">
+
+                                    <Label
+                                        x:Name="NnDashboardLabel"
+                                        Text="Prediksi: Menunggu data sensor."
+                                        FontSize="15"
+                                        FontFamily="OpenSauceSemiBold"
+                                        TextColor="White"
+                                        LineBreakMode="WordWrap"
+                                        LineHeight="1.05" />
+
+                                </Frame>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="K-Means Clustering Result"
+                                    FontSize="22"
+                                    FontFamily="OpenSauceBold"
+                                    TextColor="#123F6D"
+                                    LineBreakMode="WordWrap" />
+
+                                <Frame
+                                    Style="{StaticResource DrainNavyCardStyle}"
+                                    Padding="13">
+
+                                    <Label
+                                    x:Name="KMeansDashboardLabel"
+                                    Text="Cluster: Menunggu data sensor."
+                                    FontSize="15"
+                                    FontFamily="OpenSauceSemiBold"
+                                    TextColor="White"
+                                    LineBreakMode="WordWrap"
+                                    LineHeight="1.05" />
+
+                                </Frame>
+
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                    <Frame
+                        Grid.Column="1"
+                        CornerRadius="22"
+                        HasShadow="False"
+                        BackgroundColor="#F2F2F2"
+                        BorderColor="#F2F2F2"
+                        Padding="0">
+
+                        <Grid RowDefinitions="Auto,*,Auto">
+
+                            <Grid
+                                Grid.Row="0"
+                                BackgroundColor="#F1D24B"
+                                Padding="12">
+
+                                <Label
+                                    Text="DrainCheck: AI Assistant"
+                                    FontSize="18"
+                                    FontFamily="OpenSauceBold"
+                                    TextColor="#123F6D"
+                                    HorizontalTextAlignment="Center" />
+
+                            </Grid>
+
+                            <ScrollView Grid.Row="1">
+
+                                <VerticalStackLayout
+                                    Padding="18,16,18,16"
+                                    Spacing="12">
+
+                                    <HorizontalStackLayout HorizontalOptions="End">
+
+                                        <Frame
+                                            BackgroundColor="#D9D9D9"
+                                            BorderColor="#D9D9D9"
+                                            CornerRadius="14"
+                                            HasShadow="False"
+                                            Padding="12,9"
+                                            MaximumWidthRequest="260">
+
+                                            <Label
+                                                x:Name="LastQuestionLabel"
+                                                Text="Pertanyaan akan muncul di sini."
+                                                FontSize="13"
+                                                FontFamily="OpenSauceRegular"
+                                                TextColor="#123F6D"
+                                                LineBreakMode="WordWrap" />
+
+                                        </Frame>
+
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout HorizontalOptions="Start">
+
+                                        <Frame
+                                            BackgroundColor="#D9D9D9"
+                                            BorderColor="#D9D9D9"
+                                            CornerRadius="14"
+                                            HasShadow="False"
+                                            Padding="12,9"
+                                            MaximumWidthRequest="285">
+
+                                            <Label
+                                                x:Name="GeminiAnswerLabel"
+                                                Text="Jawaban AI akan tampil di sini."
+                                                FontSize="13"
+                                                FontFamily="OpenSauceRegular"
+                                                TextColor="#123F6D"
+                                                LineBreakMode="WordWrap" />
+
+                                        </Frame>
+
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </ScrollView>
+
+                            <Grid
+                                Grid.Row="2"
+                                ColumnDefinitions="*,Auto"
+                                BackgroundColor="#D9D9D9"
+                                Padding="12,5"
+                                Margin="18,0,18,14"
+                                ColumnSpacing="8">
+
+                                <Entry
+                                    x:Name="ChatQuestionEntry"
+                                    Grid.Column="0"
+                                    Placeholder="Typing your questions..."
+                                    BackgroundColor="Transparent"
+                                    FontSize="13"
+                                    FontFamily="OpenSauceRegular"
+                                    TextColor="#123F6D"
+                                    PlaceholderColor="#5E6A75" />
+
+                                <ImageButton
+                                    Grid.Column="1"
+                                    Source="ic_send.png"
+                                    WidthRequest="24"
+                                    HeightRequest="24"
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnAskGeminiClicked" />
+
+                            </Grid>
+
+                        </Grid>
+
+                    </Frame>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ImageButton
+    Source="ic_back.png"
+    WidthRequest="42"
+    HeightRequest="42"
+    BackgroundColor="Transparent"
+    HorizontalOptions="Start"
+    VerticalOptions="Start"
+    Margin="22"
+    ZIndex="99"
+    Clicked="OnBackClicked" />
+        
+    </Grid>
+
+</ContentPage>
